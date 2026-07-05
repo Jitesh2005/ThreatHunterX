@@ -1,28 +1,34 @@
 """
-ThreatHunterX Configuration Module
+ThreatHunterX Configuration Module.
 
-Centralized configuration using Pydantic Settings.
-
-All environment variables should be defined in the
-project's .env file.
+Centralized application configuration using Pydantic Settings.
 """
 
+# ---------------------------------------------------------
+# Standard Library
+# ---------------------------------------------------------
+
 from functools import lru_cache
+
+# ---------------------------------------------------------
+# Third-Party
+# ---------------------------------------------------------
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Application settings."""
+    """
+    Application configuration.
+    """
 
     APP_NAME: str = "ThreatHunterX"
     APP_VERSION: str = "0.1.0-alpha"
+
     API_PREFIX: str = "/api/v1"
 
     HOST: str = "127.0.0.1"
     PORT: int = 8000
-
-    DATABASE_URL: str = "sqlite:///./threathunterx.db"
 
     LOG_LEVEL: str = "INFO"
 
@@ -38,9 +44,6 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     """
     Return cached application settings.
-
-    The settings object is loaded only once during
-    application startup.
     """
     return Settings()
 

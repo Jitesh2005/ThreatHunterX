@@ -1,39 +1,25 @@
 """
-ThreatHunterX Logging Configuration
+ThreatHunterX Logging Configuration.
 
 Provides a centralized logger instance for the application.
 """
 
 import sys
-from pathlib import Path
 
 from loguru import logger
 
 from app.core.config import settings
+from app.core.paths import LOG_DIR
 
-current = Path(__file__).resolve()
-
-while current.name != "ThreatHunterX":
-    current = current.parent
-
-PROJECT_ROOT = current
-
-STORAGE_DIR = PROJECT_ROOT / "storage"
-LOG_DIR = STORAGE_DIR / "logs"
-
-# Ensure the log path is a directory
-if LOG_DIR.exists() and not LOG_DIR.is_dir():
-    raise RuntimeError(
-        f"{LOG_DIR} exists but is not a directory."
-    )
-
-LOG_DIR.mkdir(parents=True, exist_ok=True)
+# ---------------------------------------------------------
+# Log File
+# ---------------------------------------------------------
 
 LOG_FILE = LOG_DIR / "threathunterx.log"
 
-# ------------------------------------------------------------------
+# ---------------------------------------------------------
 # Configure Loguru
-# ------------------------------------------------------------------
+# ---------------------------------------------------------
 
 logger.remove()
 
