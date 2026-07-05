@@ -32,3 +32,12 @@ htmlcov/
 
 # Windows
 Thumbs.db
+
+# Runtime Storage
+storage/logs/
+storage/database/
+storage/cache/
+storage/reports/
+
+# Log Files
+*.log
