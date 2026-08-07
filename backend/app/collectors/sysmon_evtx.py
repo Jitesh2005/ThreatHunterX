@@ -1,57 +1,58 @@
 """
-ThreatHunterX Sysmon Collector.
+ThreatHunterX Sysmon EVTX Collector.
 
-Reads Sysmon events from JSON files.
+Collects Sysmon events from native
+Windows EVTX log files.
 """
 
 # ---------------------------------------------------------
 # Standard Library
 # ---------------------------------------------------------
 
-import json
 from pathlib import Path
 from typing import Any
 
 # ---------------------------------------------------------
-# Local
+# Local Imports
 # ---------------------------------------------------------
 
 from app.collectors.base import BaseCollector
+from app.parsers.evtx import EVTXParser
 
 
-class SysmonCollector(BaseCollector):
+class SysmonEVTXCollector(BaseCollector):
     """
-    Collects Sysmon events from a JSON file.
+    Collector for Sysmon EVTX files.
     """
 
-    def collect(self, source: Path) -> list[Any]:
+    def __init__(self) -> None:
         """
-        Read Sysmon events from a JSON file.
+        Initialize the EVTX parser.
+        """
+
+        self.parser = EVTXParser()
+
+    def collect(
+        self,
+        source: Path,
+    ) -> list[dict[str, Any]]:
+        """
+        Collect Sysmon events from an EVTX file.
 
         Parameters
         ----------
         source : Path
-            Path to the Sysmon JSON file.
+            Path to the Sysmon EVTX file.
 
         Returns
         -------
-        list[Any]
-            List of raw Sysmon events.
+        list[dict[str, Any]]
+            Parsed Sysmon events.
         """
 
         if not source.exists():
             raise FileNotFoundError(
-                f"Sysmon log file not found: {source}"
+                f"Sysmon EVTX file not found: {source}"
             )
 
-        with source.open(
-            mode="r",
-            encoding="utf-8",
-        ) as file:
-
-            data = json.load(file)
-
-        if isinstance(data, list):
-            return data
-
-        return [data]
+        return self.parser.parse(source)
