@@ -7,7 +7,6 @@ testing, and demonstrations.
 
 - Sysmon (Windows)
 - Auditd (Linux)
-- Suricata IDS
 
 These logs are used to test:
 

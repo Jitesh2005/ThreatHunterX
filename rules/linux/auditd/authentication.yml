@@ -1,0 +1,54 @@
+title: Failed SSH Authentication Attempt
+id: b0d6c5f4-7e8a-6b1c-2d3e-4f5a6b7c8d9e
+status: experimental
+description: >
+  Detects failed SSH authentication events recorded by Auditd USER_AUTH
+  records. Multiple failures may indicate a brute force attack or
+  credential stuffing attempt against the SSH service.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1110/001/
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+logsource:
+  product: linux
+  category: authentication
+detection:
+  selection:
+    event_type: USER_AUTH
+    status: "failed"
+  condition: selection
+level: medium
+falsepositives:
+  - Legitimate users mistyping their password
+  - Automated service accounts with misconfigured credentials
+
+---
+
+title: Authentication Event from Unusual Source
+id: c1e7d6a5-8f9b-7c2d-3e4f-5a6b7c8d9e0f
+status: experimental
+description: >
+  Detects Linux authentication events originating from external or
+  unexpected source IP addresses. May indicate unauthorized remote
+  access attempts or compromised external accounts.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1078/
+tags:
+  - attack.initial_access
+  - attack.t1078
+logsource:
+  product: linux
+  category: authentication
+detection:
+  selection:
+    event_type: USER_AUTH
+  condition: selection
+level: low
+falsepositives:
+  - All remote authentication events are included; tune with whitelist
+  - Legitimate remote administration

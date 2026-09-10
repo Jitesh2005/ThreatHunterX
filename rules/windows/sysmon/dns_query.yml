@@ -1,0 +1,72 @@
+title: DNS Query to Known Malware Domain Patterns
+id: d6f2e1b0-3a4c-2d7e-8f9a-0b1c2d3e4f5a
+status: experimental
+description: >
+  Detects DNS queries to domains associated with common C2 frameworks,
+  dynamic DNS abuse patterns, or known malware distribution infrastructure.
+  DNS-based C2 channels are commonly used to evade firewall rules.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1071/004/
+tags:
+  - attack.command_and_control
+  - attack.t1071.004
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    event_id: 22
+    query_name|contains:
+      - ".duckdns.org"
+      - ".no-ip.org"
+      - ".no-ip.com"
+      - ".ddns.net"
+      - ".hopto.org"
+      - ".myftp.org"
+      - ".serveblog.net"
+      - ".3utilities.com"
+  condition: selection
+level: medium
+falsepositives:
+  - Legitimate use of dynamic DNS for home servers
+  - Development environments resolving dynamic DNS names
+
+---
+
+title: Abnormal DNS Query by Scripting Engine
+id: e7a3f2c1-4b5d-3e8f-9a0b-1c2d3e4f5a6b
+status: experimental
+description: >
+  Detects DNS queries made directly by scripting engines such as
+  PowerShell, wscript, or mshta. Malware frequently uses scripting
+  engines to resolve C2 hostnames or exfiltration endpoints.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1071/004/
+tags:
+  - attack.command_and_control
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1071.004
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    event_id: 22
+    image|contains:
+      - powershell.exe
+      - pwsh.exe
+      - wscript.exe
+      - cscript.exe
+      - mshta.exe
+      - rundll32.exe
+  condition: selection
+level: medium
+falsepositives:
+  - Legitimate PowerShell-based IT management scripts
+  - Monitoring tools using DNS lookups

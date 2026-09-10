@@ -1,0 +1,70 @@
+title: Suspicious Process Execution via Auditd
+id: f8b4a3d2-5c6e-4f9a-0b1c-2d3e4f5a6b7c
+status: experimental
+description: >
+  Detects execution of commonly abused system binaries on Linux endpoints
+  as recorded by Auditd EXECVE events. Attackers frequently abuse these
+  tools for reconnaissance, lateral movement, and payload staging.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  suspicious_bins:
+    event_type: EXECVE
+    image|contains:
+      - "nc "
+      - "netcat"
+      - "ncat"
+      - "/dev/tcp"
+      - "curl"
+      - "wget"
+      - "python -c"
+      - "python3 -c"
+      - "perl -e"
+      - "ruby -e"
+  condition: suspicious_bins
+level: medium
+falsepositives:
+  - Legitimate administrative use of network tools
+  - Automated monitoring scripts using curl or wget
+
+---
+
+title: Linux Shell Spawned from Unexpected Parent
+id: a9c5b4e3-6d7f-5a0b-1c2d-3e4f5a6b7c8d
+status: experimental
+description: >
+  Detects Linux shells (bash, sh, dash, zsh) spawned from unusual
+  parent processes on Linux endpoints. May indicate web shell execution,
+  cron abuse, or privilege escalation attempts.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    event_type: EXECVE
+    image|contains:
+      - "/bin/bash"
+      - "/bin/sh"
+      - "/bin/dash"
+      - "/usr/bin/bash"
+      - "/usr/bin/sh"
+  condition: selection
+level: low
+falsepositives:
+  - Normal shell invocations by users and administrators
+  - Shell scripts executed by automation

@@ -1,0 +1,67 @@
+title: Registry Run Key Persistence via Sysmon
+id: b4d0c9f8-1e2a-0b5c-6d7e-8f9a0b1c2d3e
+status: experimental
+description: >
+  Detects modifications to common Windows Run and RunOnce registry keys
+  used by attackers to establish persistence across reboots.
+  This technique is heavily used by malware families and APT groups.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  selection:
+    event_id: 13
+    target_object|contains:
+      - "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+      - "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce"
+      - "\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run"
+      - "\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon"
+  condition: selection
+level: medium
+falsepositives:
+  - Legitimate software registering autostart entries during installation
+  - System administration tools
+
+---
+
+title: Registry Modification by Scripting Engine
+id: c5e1d0a9-2f3b-1c6d-7e8f-9a0b1c2d3e4f
+status: experimental
+description: >
+  Detects registry value modifications performed by scripting interpreters
+  such as PowerShell, wscript.exe, cscript.exe, or mshta.exe.
+  Attackers frequently use scripting engines to modify registry keys for
+  persistence, defense evasion, or credential theft.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1112/
+tags:
+  - attack.defense_evasion
+  - attack.t1112
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  selection:
+    event_id: 13
+    image|contains:
+      - powershell.exe
+      - pwsh.exe
+      - wscript.exe
+      - cscript.exe
+      - mshta.exe
+      - rundll32.exe
+      - regsvr32.exe
+  condition: selection
+level: medium
+falsepositives:
+  - Legitimate PowerShell administration scripts
+  - Software installation routines

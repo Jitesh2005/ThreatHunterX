@@ -187,18 +187,19 @@ Deployment
 
 | Phase | Description | Status |
 |--------|-------------|--------|
-| Phase 1 | Infrastructure | ✅ Completed |
-| Phase 2 | Log Collection | ✅ Completed |
-| Phase 3 | Parsing | ✅ Completed |
-| Phase 4 | Normalization | ✅ Completed |
-| Phase 5 | Database Persistence | 🚧 Current |
-| Phase 6 | Sigma Detection Engine | ⏳ Planned |
-| Phase 7 | IOC Extraction & Threat Intelligence Enrichment | ⏳ Planned |
-| Phase 8 | MITRE ATT&CK Mapping | ⏳ Planned |
-| Phase 9 | AI Incident Assistant | ⏳ Planned |
-| Phase 10 | REST API (FastAPI Backend) | 🚧 In Progress |
-| Phase 11 | Dashboard (Frontend) | ⏳ Planned |
-| Phase 12 | Deployment & Containerization | ⏳ Planned |
+| Phase 1  | Project Planning & Architecture | ✅ Completed |
+| Phase 2  | Core Application Infrastructure | ✅ Completed |
+| Phase 3  | Data Collection, Parsing & Normalization | ✅ Completed |
+| Phase 4  | Data Ingestion & Pipeline Processing | ✅ Completed |
+| Phase 5  | Database Persistence & Event Storage | ✅ Completed |
+| Phase 6  | Sigma Detection Engine | ✅ Completed |
+| Phase 7  | Live Endpoint Log Collection | 🚧 Current |
+| Phase 8  | IOC Extraction & Threat Intelligence Enrichment | ⏳ Planned |
+| Phase 9  | MITRE ATT&CK Mapping | ⏳ Planned |
+| Phase 10 | AI Incident Assistant | ⏳ Planned |
+| Phase 11 | REST API | ⏳ Planned |
+| Phase 12 | Dashboard | ⏳ Planned |
+| Phase 13 | Deployment & Containerization | ⏳ Planned |
 
 
 ---
@@ -252,73 +253,79 @@ Avoid circular dependencies.
 
 # Current Progress
 
-Infrastructure
+Phase 1 – Project Planning & Architecture
 
 ████████████████████████████████████████
 
 100%
 
-Collectors
+Phase 2 – Core Application Infrastructure
 
 ████████████████████████████████████████
 
 100%
 
-Parsers
+Phase 3 – Data Collection, Parsing & Normalization
 
 ████████████████████████████████████████
 
 100%
 
-Normalizers
+Phase 4 – Data Ingestion & Pipeline Processing
 
 ████████████████████████████████████████
 
 100%
 
-SQLite Persistence
+Phase 5 – Database Persistence & Event Storage
 
-██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+████████████████████████████████████████
 
-15%
+100%
 
-Sigma Engine
+Phase 6 – Sigma Detection Engine
 
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+████████████████████████████████████████
 
-0%
+100%
 
-Threat Intelligence
-
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-
-0%
-
-MITRE Mapping
+Phase 7 – Live Endpoint Log Collection
 
 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 
 0%
 
-AI Assistant
+Phase 8 – IOC Extraction & Threat Intelligence Enrichment
 
 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 
 0%
 
-REST API
+Phase 9 – MITRE ATT&CK Mapping
 
 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 
 0%
 
-Dashboard
+Phase 10 – AI Incident Assistant
 
 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 
 0%
 
-Deployment
+Phase 11 – REST API
+
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+0%
+
+Phase 12 – Dashboard
+
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+0%
+
+Phase 13 – Deployment & Containerization
 
 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 
@@ -326,133 +333,125 @@ Deployment
 
 ---
 
-# Phase 1 – Foundation & Infrastructure
+# Phase 1 – Project Planning & Architecture
 
 ## Objective
 
-Establish a clean, maintainable, and scalable project structure that all future modules can rely upon.
+Define the overall architecture, scope, technology stack, project structure, development workflow, and module dependencies for ThreatHunterX.
 
-This phase lays the groundwork for the entire platform. Every subsequent module depends on the infrastructure implemented here.
+Establish ThreatHunterX as an endpoint-focused Threat Hunting and Threat Intelligence Investigation Platform. Define the core data flow from endpoint telemetry collection through ingestion, normalization, detection, enrichment, investigation, and analyst reporting.
 
 ---
 
-## Phase 1.1 – Repository Initialization
+## Phase 1.1 – Scope & Objectives
 
 ### Objective
 
-Create the initial repository structure and establish version control.
+Define what ThreatHunterX does, its boundaries, and what success looks like.
 
 ### Tasks
 
-- Create Git repository
-- Configure `.gitignore`
-- Create GitHub repository
-- Create development branch
-- Configure virtual environment
+- Define project scope and objectives
+- Identify in-scope endpoint telemetry sources (Sysmon, Windows Event Logs, Auditd)
+- Confirm exclusions (Suricata / network telemetry deferred to future scope)
+- Establish Blue Team philosophy and design goals
+- Create Git repository and GitHub remote
+- Configure `.gitignore` and virtual environment
 - Create initial README
 
 ### Deliverables
 
-- Clean repository
-- Git history initialized
-- Standard project layout
+- Project scope document
+- High-level system architecture diagram
+- Technology stack selection
+- Git repository initialized with development branch
+- Initial README
 
 ### Acceptance Criteria
 
+- Scope, objectives, and architecture documented
 - Repository successfully cloned
 - Virtual environment activated
-- Initial commit pushed
+- Initial commit pushed to GitHub
 
 ---
 
-## Phase 1.2 – Backend Structure
+## Phase 1.2 – High-Level Architecture & Technology Stack
 
 ### Objective
 
-Create a modular Python backend following Clean Architecture principles.
+Design the high-level system architecture and finalize the technology stack.
 
-### Required Structure
+### Technology Stack
 
 ```
-
-backend/
-│
-├── app/
-│   ├── api/
-│   ├── collectors/
-│   ├── core/
-│   ├── db/
-│   ├── detection/
-│   ├── ingestion/
-│   ├── investigation/
-│   ├── models/
-│   ├── normalizers/
-│   ├── parsers/
-│   ├── schemas/
-│   ├── services/
-│   └── utils/
-
+Backend    : Python, FastAPI, SQLAlchemy, SQLite
+Detection  : Sigma (custom engine)
+Intelligence: AlienVault OTX, AbuseIPDB, URLhaus, PhishTank
+AI         : Ollama (local LLM)
+Containers : Docker, Docker Compose
+Frontend   : HTML, CSS, JavaScript
 ```
 
 ### Deliverables
 
-- Python package hierarchy
-- Import structure
-- Empty module initialization
+- High-level architecture diagram
+- Module dependency graph
+- Technology stack decision record
 
 ### Acceptance Criteria
 
-Every module imports successfully.
+Architecture documented and approved before implementation begins.
 
 ---
 
-## Phase 1.3 – Configuration Management
+## Phase 1.3 – Project Structure & Module Responsibilities
 
 ### Objective
 
-Centralize project configuration.
+Define the backend and frontend project structure and each module's responsibilities.
 
 ### Components
 
-- Environment variables
-- Application settings
-- Logging configuration
-- Filesystem paths
+- Backend module map (api, collectors, core, db, detection, ingestion, investigation, models, normalizers, parsers, schemas, services, utils)
+- Frontend directory structure
+- Module responsibility definitions
+- Inter-module dependency rules
 
 ### Deliverables
 
-- settings.py
-- logging.py
-- paths.py
+- Backend directory layout
+- Frontend directory layout
+- Module responsibility document
 
 ### Acceptance Criteria
 
-Configuration values are loaded from a single source.
+All modules defined with clear single-responsibility boundaries.
 
 ---
 
-## Phase 1.4 – Database Infrastructure
+## Phase 1.4 – Roadmap & Development Phases
 
 ### Objective
 
-Prepare the project for persistent storage.
+Prepare the full development roadmap and milestone plan.
 
 ### Components
 
-- SQLAlchemy Engine
-- Session Factory
-- Base Model
-- Database Initialization
+- Phase definitions and objectives
+- Per-phase deliverables and acceptance criteria
+- Dependency ordering
+- Risk register
 
 ### Deliverables
 
-- SQLite database
-- Database initialization script
-- ORM registration
+- ROADMAP.md
+- Phase milestone table
+- Git branching strategy
 
 ### Acceptance Criteria
 
-Database created automatically.
+Roadmap reviewed and committed to the repository.
 
 ---
 
@@ -460,101 +459,110 @@ Database created automatically.
 
 Verify:
 
-- Imports
-- Logging
-- Configuration
-- Database initialization
-
-Scripts
-
-```
-
-python scripts/test_paths.py
-
-python scripts/test_database.py
-
-```
+- Repository clone and virtual environment setup
+- Architecture document review
+- Module map review
+- Roadmap completeness check
 
 ---
 
-# Phase 2 – Log Collection
+# Phase 2 – Core Application Infrastructure
 
 ## Objective
 
-Provide a common interface for collecting security events from different platforms.
+Build the foundational backend infrastructure required by all future modules.
 
-Collectors are responsible only for obtaining raw events.
+Create centralized configuration management, filesystem path handling, logging, database initialization, environment variable support, and application startup components.
 
-No parsing or normalization should occur here.
-
----
-
-## Design
-
-```
-
-Raw Logs
-
-↓
-
-Collector
-
-↓
-
-Raw Event
-
-```
+The purpose of this phase is to provide a stable infrastructure layer that can be used consistently by ingestion, detection, enrichment, investigation, API, and reporting modules.
 
 ---
 
-## Phase 2.1 – Base Collector
+## Architecture
+
+```
+Configuration (settings.py, .env)
+        │
+        ▼
+Logging (logging.py)
+        │
+        ▼
+Path Utilities (paths.py)
+        │
+        ▼
+Database Engine (engine, session, Base)
+        │
+        ▼
+Application Startup (main.py)
+```
+
+---
+
+## Phase 2.1 – Configuration Management
 
 ### Objective
 
-Define a common collector interface.
+Centralize project configuration.
 
 Responsibilities
 
-- Read files
-- Validate input
-- Return raw records
+- Environment variable management
+- Application settings (database URL, API keys, log level)
+- Filesystem path definitions
+- Single configuration source for all modules
 
 ---
 
-## Phase 2.2 – Sysmon EVTX Collector
+## Phase 2.2 – Application Logging
 
 ### Objective
 
-Read Windows Event Log (.evtx) files.
+Configure structured application logging.
 
 Responsibilities
 
-- Validate path
-- Read EVTX
-- Return XML events
+- Consistent log format across all modules
+- Log level control via configuration
+- File and console handlers
 
 Deliverables
 
-- SysmonEVTXCollector
+- logging.py
 
 Acceptance Criteria
 
-- Reads EVTX successfully
-- Handles invalid paths gracefully
+- All modules log through the same handler
+- Log level configurable from settings
 
 ---
 
-## Phase 2.3 – Future Collectors
+## Phase 2.3 – Database Infrastructure
 
-Planned
+### Objective
 
-Auditd Collector
+Prepare the project for persistent storage.
 
-Suricata Collector
+Components
 
-Windows Event Collector
+- SQLAlchemy Engine
+- Session Factory
+- Base Model
+- Database Initialization Script
 
-Cloud Logs
+---
+
+## Phase 2.4 – Application Startup
+
+### Objective
+
+Provide a clean application entry point.
+
+Components
+
+- main.py application initialization
+- Database auto-creation on startup
+- Logging initialization
+- CORS middleware placeholder
 
 ---
 
@@ -563,78 +571,126 @@ Cloud Logs
 Scripts
 
 ```
+python scripts/test_paths.py
 
-python scripts/test_collector.py
-
+python scripts/test_database.py
 ```
 
 Acceptance Criteria
 
-- Valid EVTX processed
-- Invalid path raises exception
-- Empty file handled gracefully
+- Imports succeed across all infrastructure modules
+- Logging output visible
+- Configuration loads from environment
+- Database created automatically on startup
 
 ---
 
-# Phase 3 – Parsing
+# Phase 3 – Data Collection, Parsing & Normalization
 
 ## Objective
 
-Convert raw platform-specific logs into structured Python objects.
+Build the initial telemetry ingestion foundation using sample Windows and Linux security logs.
 
-The parser understands the log format.
-
-It should not understand detection logic.
+Create collectors, parsers, and normalizers capable of converting raw security telemetry into a common ThreatHunterX event schema.
 
 ---
 
-## Design
+## Architecture
 
 ```
-
-Raw Event
-
-↓
-
-Parser
-
-↓
-
-Structured Dictionary
-
+Raw Logs
+    │
+    ▼
+Collector (reads raw files)
+    │
+    ▼
+Parser (converts to structured dict)
+    │
+    ▼
+Normalizer (maps to canonical schema)
+    │
+    ▼
+Normalized Event
 ```
 
 ---
 
-## Phase 3.1 – Base Parser
+## Phase 3.1 – Base Collector
 
 Responsibilities
 
-- Abstract interface
-- Common parser behavior
+- Common collector interface
+- Read files or streams
+- Validate input
+- Return raw records
 
 ---
 
-## Phase 3.2 – EVTX Parser
+## Phase 3.2 – Sysmon EVTX Collector & Parser
 
 Responsibilities
 
-- Read XML
-- Convert XML to dictionary
-- Preserve metadata
+- Read Windows Event Log (.evtx) files
+- Convert XML to structured Python dictionary
+- Preserve all event metadata
 
-Current Library
+Current Libraries
 
 - python-evtx
 - xmltodict
 
 Deliverables
 
+- SysmonEVTXCollector
 - EVTXParser
 
 Acceptance Criteria
 
-Every EVTX record becomes a Python dictionary.
+- Valid EVTX processed successfully
+- Invalid path raises descriptive exception
+- Every EVTX record becomes a Python dictionary
+
+---
+
+## Phase 3.3 – Sysmon Normalizer
+
+Current Supported Event IDs
+
+- Event ID 1: Process Creation
+- Event ID 3: Network Connection
+- Event ID 7: Image Loaded
+- Event ID 13: Registry Modification
+- Event ID 22: DNS Query
+
+Each event ID has dedicated normalization logic.
+
+---
+
+## Phase 3.4 – Auditd Normalizer
+
+Current Supported Events
+
+- Process execution events
+- Authentication events
+- Privilege escalation events
+- Additional security-relevant Auditd telemetry
+
+---
+
+## Phase 3.5 – Canonical Event Schema
+
+Every normalized event contains
+
+```
+{
+  "source": "...",
+  "event_id": ...,
+  "timestamp": "...",
+  "computer": "...",
+  "provider": "...",
+  ...
+}
+```
 
 ---
 
@@ -643,98 +699,80 @@ Every EVTX record becomes a Python dictionary.
 Scripts
 
 ```
+python scripts/test_collector.py
 
 python scripts/test_parser.py
 
+python scripts/test_normalizer.py
 ```
 
 Acceptance Criteria
 
-- XML converted correctly
-- Metadata preserved
-- No malformed records
+- Valid EVTX processed correctly
+- XML converted and metadata preserved
+- Every supported Sysmon event normalizes correctly
+- Canonical metadata present in all normalized events
+- Event-specific fields preserved per event ID
 
 ---
 
-# Phase 4 – Event Normalization
+# Phase 4 – Data Ingestion & Pipeline Processing
 
 ## Objective
 
-Convert every platform-specific event into the ThreatHunterX Canonical Event Schema.
+Build the central ingestion pipeline responsible for processing collected security events.
 
-This is the most important architectural layer.
-
-Every downstream module depends on this schema.
+The ingestion pipeline connects collectors, parsers, normalizers, and storage components into a single processing workflow.
 
 ---
 
-## Canonical Schema
-
-Every normalized event should contain common metadata.
-
-Example
+## Pipeline Flow
 
 ```
-
-{
-"source": "...",
-"event_id": ...,
-"timestamp": "...",
-"computer": "...",
-"provider": "...",
-...
-}
-
+Raw Log
+    ↓
+Collector
+    ↓
+Parser
+    ↓
+Normalizer
+    ↓
+Normalized Event
+    ↓
+Database Storage
 ```
 
 ---
 
-## Phase 4.1 – Base Normalizer
+## Phase 4.1 – Ingestion Loaders
 
 Responsibilities
 
-- Common interface
-- Abstract normalize()
+- Load sample log files from disk
+- Route to appropriate collector and parser
+- Return raw event batches for processing
 
 ---
 
-## Phase 4.2 – Sysmon Normalizer
+## Phase 4.2 – Parser Orchestration
 
-Current Support
+Responsibilities
 
-- Event ID 1
-- Event ID 3
-- Event ID 7
-- Event ID 13
-- Event ID 22
+- Receive raw events from loaders
+- Dispatch to the correct parser based on source type
+- Pass structured events to the normalizer
 
-Each event ID should have dedicated normalization logic.
-
-Example
+Design
 
 ```
-
-normalize()
-
-↓
-
-switch(event_id)
-
-↓
-
-normalize_process_creation()
-
-normalize_network_connection()
-
-normalize_image_load()
-
-normalize_registry()
-
-normalize_dns()
-
+Raw Event
+    ↓
+Parser Dispatcher
+    ↓
+EVTXParser or AuditdParser
+    ↓
+Structured Dictionary
 ```
-
-Avoid a single monolithic normalize() function.
 
 ---
 
@@ -816,7 +854,7 @@ Acceptance Criteria
 
 ---
 
-# Phase 5 – Database Persistence
+# Phase 5 – Database Persistence & Event Storage
 
 ## Objective
 
@@ -1102,7 +1140,115 @@ python scripts/test_sigma_matcher.py
 
 ---
 
-# Phase 7 – IOC Extraction & Threat Intelligence Enrichment
+# Phase 7 – Live Endpoint Log Collection
+
+## Objective
+
+Implement live telemetry collection from Windows and Linux virtual machines.
+
+Collect Sysmon and relevant Windows Event Log telemetry from Windows endpoints and Auditd telemetry from Linux endpoints. Forward collected events to the ThreatHunterX backend through a lightweight ingestion interface.
+
+---
+
+## Architecture
+
+```
+Windows VM
+    │
+    ├── Sysmon
+    ├── Windows Event Logs
+    │
+    ▼
+ThreatHunterX Endpoint Collector
+    │
+    ▼
+ThreatHunterX Backend
+    │
+    ▼
+Ingestion Pipeline
+
+
+Linux VM
+    │
+    ├── Auditd
+    │
+    ▼
+ThreatHunterX Endpoint Collector
+    │
+    ▼
+ThreatHunterX Backend
+    │
+    ▼
+Ingestion Pipeline
+```
+
+---
+
+## Phase 7.1 – Windows Endpoint Collector
+
+Responsibilities
+
+- Read live Sysmon events from Windows Event Logs
+- Collect relevant Windows Security Event Logs
+- Convert events into transportable format
+- Forward to ThreatHunterX backend
+- Add endpoint identification metadata
+- Handle duplicate events
+- Handle connection failures
+
+---
+
+## Phase 7.2 – Linux Endpoint Collector
+
+Responsibilities
+
+- Monitor Auditd log output in real time
+- Convert Auditd records to transportable format
+- Forward to ThreatHunterX backend
+- Handle connection failures and retries
+
+---
+
+## Phase 7.3 – Collection Status Tracking
+
+Responsibilities
+
+- Track active endpoints
+- Record last event timestamp per endpoint
+- Report collection health status
+
+---
+
+## Deliverables
+
+- Windows endpoint collector script
+- Linux endpoint collector script
+- Endpoint registration and status model
+- Ingestion forwarding interface
+
+---
+
+## Acceptance Criteria
+
+- Live Sysmon events successfully forwarded to backend
+- Live Auditd events successfully forwarded to backend
+- Duplicate events handled gracefully
+- Connection failures logged and retried
+- Endpoint status trackable via backend
+
+---
+
+## Testing
+
+```
+python scripts/test_windows_collector.py
+
+python scripts/test_linux_collector.py
+```
+
+---
+
+# Phase 8 – IOC Extraction & Threat Intelligence Enrichment
 
 ## Objective
 
@@ -1330,7 +1476,7 @@ python scripts/test_enrichment.py
 
 ---
 
-# Phase 8 – MITRE ATT&CK Mapping
+# Phase 9 – MITRE ATT&CK Mapping
 
 ## Objective
 
@@ -1424,7 +1570,7 @@ python scripts/test_mitre.py
 
 ---
 
-# Phase 9 – AI Incident Assistant
+# Phase 10 – AI Incident Assistant
 
 ## Objective
 
@@ -1524,7 +1670,7 @@ python scripts/test_ai.py
 
 ---
 
-# Phase 10 – REST API (FastAPI Backend)
+# Phase 11 – REST API
 
 ## Objective
 
@@ -1602,7 +1748,7 @@ pytest api/tests
 
 ---
 
-# Phase 11 – Dashboard (Frontend)
+# Phase 12 – Dashboard
 
 ## Objective
 
@@ -1666,7 +1812,7 @@ Display generated investigation summaries.
 
 ---
 
-# Phase 12 – Deployment & Containerization
+# Phase 13 – Deployment & Containerization
 
 ## Objective
 

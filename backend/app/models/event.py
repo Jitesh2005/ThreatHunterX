@@ -99,6 +99,12 @@ class Event(Base):
         back_populates="events",
     )
 
+    alerts = relationship(
+        "Alert",
+        back_populates="event",
+        cascade="all, delete-orphan",
+    )
+
     # ---------------------------------------------------------
     # Representation
     # ---------------------------------------------------------

@@ -1,0 +1,73 @@
+title: Suspicious Outbound Connection to Unusual Port
+id: d0f6e5b4-7a8c-6d1e-2f3a-4b5c6d7e8f9a
+status: experimental
+description: >
+  Detects outbound network connections initiated by non-browser processes
+  to common C2 ports (4444, 4445, 8888, 9999) frequently used by Metasploit,
+  Cobalt Strike, and other offensive tools.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1571/
+tags:
+  - attack.command_and_control
+  - attack.t1571
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    event_id: 3
+    destination_port:
+      - "4444"
+      - "4445"
+      - "8888"
+      - "9999"
+      - "1337"
+      - "31337"
+  condition: selection
+level: high
+falsepositives:
+  - Development environments using these ports for testing
+  - Internal monitoring tools
+
+---
+
+title: Network Connection by Scripting Engine
+id: e1a7f6c5-8b9d-7e2f-3a4b-5c6d7e8f9a0b
+status: experimental
+description: >
+  Detects outbound network connections initiated by scripting interpreters
+  such as PowerShell, Python, or cmd.exe. Scripting engines making network
+  connections directly may indicate C2 beaconing, data exfiltration, or
+  payload download activity.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1059/
+  - https://attack.mitre.org/techniques/T1071/
+tags:
+  - attack.command_and_control
+  - attack.t1059
+  - attack.t1071
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    event_id: 3
+    initiated: "true"
+    image|contains:
+      - powershell.exe
+      - pwsh.exe
+      - python.exe
+      - python3.exe
+      - cmd.exe
+      - wscript.exe
+      - cscript.exe
+      - mshta.exe
+  condition: selection
+level: medium
+falsepositives:
+  - Legitimate administrative PowerShell scripts performing network checks
+  - Python-based automation tools

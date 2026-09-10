@@ -1,0 +1,98 @@
+title: Sudo Command Execution Detected
+id: d2f8e7b6-9a0c-8d3e-4f5a-6b7c8d9e0f1a
+status: experimental
+description: >
+  Detects execution of commands via sudo as recorded by Auditd USER_CMD
+  events. Sudo abuse is a common privilege escalation vector on Linux
+  systems with misconfigured sudoers policies.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1548/003/
+tags:
+  - attack.privilege_escalation
+  - attack.t1548.003
+logsource:
+  product: linux
+  category: privilege_escalation
+detection:
+  selection:
+    event_type: USER_CMD
+  condition: selection
+level: low
+falsepositives:
+  - Legitimate administrative operations using sudo
+  - System maintenance scripts
+
+---
+
+title: Suspicious Privilege Escalation Tool Execution
+id: e3a9f8c7-0b1d-9e4f-5a6b-7c8d9e0f1a2b
+status: experimental
+description: >
+  Detects execution of known Linux privilege escalation tools and techniques
+  on Linux endpoints. These tools are commonly used in post-exploitation
+  to gain root access.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1548/
+tags:
+  - attack.privilege_escalation
+  - attack.t1548
+logsource:
+  product: linux
+  category: privilege_escalation
+detection:
+  privesc_tools:
+    event_type: EXECVE
+    image|contains:
+      - "sudo"
+      - "su -"
+      - "pkexec"
+      - "doas"
+      - "newgrp"
+  suspicious_commands:
+    command_line|contains:
+      - "chmod +s"
+      - "chmod 4755"
+      - "chown root"
+      - "/etc/passwd"
+      - "/etc/shadow"
+      - "passwd root"
+  condition: privesc_tools or suspicious_commands
+level: high
+falsepositives:
+  - System administration operations
+  - Legitimate privilege management
+
+---
+
+title: SUID Binary Execution
+id: f4b0a9d8-1c2e-0f5a-6b7c-8d9e0f1a2b3c
+status: experimental
+description: >
+  Detects execution of binaries with SUID bit set, recorded via Auditd.
+  Attackers may exploit SUID binaries to escalate privileges on Linux systems.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1548/001/
+tags:
+  - attack.privilege_escalation
+  - attack.t1548.001
+logsource:
+  product: linux
+  category: privilege_escalation
+detection:
+  selection:
+    event_type: EXECVE
+    command_line|contains:
+      - "find / -perm -u=s"
+      - "find / -perm -4000"
+      - "find /usr -perm 4"
+  condition: selection
+level: high
+falsepositives:
+  - Security auditing tools scanning for SUID binaries
+  - Legitimate security assessments

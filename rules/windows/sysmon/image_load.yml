@@ -1,0 +1,73 @@
+title: Unsigned DLL Loaded by Trusted Process
+id: f2b8a7d6-9c0e-8f3a-4b5c-6d7e8f9a0b1c
+status: experimental
+description: >
+  Detects unsigned or invalidly-signed DLLs loaded by trusted Windows
+  processes. Attackers use DLL sideloading and hijacking to execute
+  malicious code in the context of trusted applications.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1574/001/
+  - https://attack.mitre.org/techniques/T1574/002/
+tags:
+  - attack.defense_evasion
+  - attack.persistence
+  - attack.t1574.001
+  - attack.t1574.002
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    event_id: 7
+    signed: "false"
+  trusted_process:
+    image|contains:
+      - svchost.exe
+      - explorer.exe
+      - lsass.exe
+      - services.exe
+      - winlogon.exe
+      - taskhost.exe
+  condition: selection and trusted_process
+level: high
+falsepositives:
+  - Third-party software with unsigned components
+  - Development and testing environments
+
+---
+
+title: DLL Loaded from Suspicious Path
+id: a3c9b8e7-0d1f-9a4b-5c6d-7e8f9a0b1c2d
+status: experimental
+description: >
+  Detects image loads originating from unusual or temporary paths
+  such as %TEMP%, AppData, Downloads, or user-writable directories.
+  Malware frequently drops and loads DLLs from these locations.
+author: ThreatHunterX
+date: 2024-01-01
+references:
+  - https://attack.mitre.org/techniques/T1574/
+tags:
+  - attack.defense_evasion
+  - attack.t1574
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    event_id: 7
+    image_loaded|contains:
+      - "\\Temp\\"
+      - "\\tmp\\"
+      - "\\AppData\\Local\\Temp\\"
+      - "\\AppData\\Roaming\\"
+      - "\\Downloads\\"
+      - "\\Users\\Public\\"
+      - "\\ProgramData\\"
+  condition: selection
+level: medium
+falsepositives:
+  - Legitimate software installers staging temporary DLLs
+  - Update processes extracting to temp directories
